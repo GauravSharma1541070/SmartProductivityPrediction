@@ -1,3 +1,4 @@
+
 import pandas as pd
 import re
 
@@ -59,16 +60,24 @@ def process_stayfree_excel(file):
     
     # Generate some mock "Session" features since the aggregate file doesn't have them
     app_count = len(df)
+    productive_app_count = len(df[df['Category'] == 'Productive'])
     distracting_app_count = len(df[df['Category'] == 'Distracting'])
+    
+    app_switches_proxy = app_count * 2.5
     
     # We create a feature dictionary to pass to our models
     features = {
         'total_screen_time': total_time,
         'productive_time': productive_time,
         'distracting_time': distracting_time,
-        'app_switches_proxy': app_count * 2.5, # Mocking interruptions based on number of unique apps
+        'neutral_time': neutral_time,
+        'app_switches_proxy': app_switches_proxy, # Mocking interruptions based on number of unique apps
         'focus_ratio': productive_time / total_time if total_time > 0 else 0,
-        'distraction_ratio': distracting_time / total_time if total_time > 0 else 0
+        'distraction_ratio': distracting_time / total_time if total_time > 0 else 0,
+        'productive_app_count': productive_app_count,
+        'distracting_app_count': distracting_app_count,
+        'longest_focus_session_proxy': productive_time / productive_app_count if productive_app_count > 0 else 0,
+        'interruption_rate': app_switches_proxy / total_time if total_time > 0 else 0
     }
     
     return df, features

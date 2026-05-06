@@ -41,19 +41,26 @@ if uploaded_file is not None:
             col2.metric("Productive Time", f"{features['productive_time']:.0f} mins", f"{features['focus_ratio']*100:.1f}% Focus")
             col3.metric("Distracting Time", f"{features['distracting_time']:.0f} mins", f"-{features['distraction_ratio']*100:.1f}% Distraction")
             
+            st.markdown("<br>", unsafe_allow_html=True)
+            col4, col5, col6 = st.columns(3)
+            col4.metric("Avg Focus Session", f"{features['longest_focus_session_proxy']:.0f} mins")
+            col5.metric("Interruption Rate", f"{features['interruption_rate']*60:.1f} / hr")
+            col6.metric("Apps (Prod / Dist)", f"{features['productive_app_count']} / {features['distracting_app_count']}")
+            
             st.subheader("📊 Model Predictions")
             st.markdown("We run your behavioral data through the models developed in the research:")
             
             predictions, shap_values, df_features, explainer = predict_productivity(models, features)
             
-            p_col1, p_col2, p_col3, p_col4 = st.columns(4)
-            p_col1.metric("Random Forest Score", f"{predictions['Random Forest']:.1f} / 100")
-            p_col2.metric("XGBoost Score", f"{predictions['XGBoost']:.1f} / 100")
-            p_col3.metric("Deep Learning (MLP) Score", f"{predictions['Deep Learning (MLP)']:.1f} / 100")
+            p_col1, p_col2, p_col3, p_col4, p_col5 = st.columns(5)
+            p_col1.metric("Random Forest", f"{predictions['Random Forest']:.1f} / 100")
+            p_col2.metric("XGBoost", f"{predictions['XGBoost']:.1f} / 100")
+            p_col3.metric("SVM", f"{predictions['SVM']:.1f} / 100")
+            p_col4.metric("LSTM", f"{predictions['LSTM']:.1f} / 100")
             
             # Highlight ensemble score
             ensemble_score = predictions['Ensemble (Avg)']
-            p_col4.metric("🏆 Ensemble (Final) Score", f"{ensemble_score:.1f} / 100")
+            p_col5.metric("🏆 Ensemble", f"{ensemble_score:.1f} / 100")
             
             # Progress bar for visual cue
             st.progress(min(int(max(ensemble_score, 0)), 100))
@@ -103,6 +110,7 @@ else:
     ### About this tool
     Based on the research **"Smart Personal Productivity Coach using ML & Behavior Analytics"**:
     - **Random Forest & XGBoost**: Classifies productivity based on structured features.
-    - **Deep Learning (MLP)**: Used to capture complex non-linear trends.
+    - **Support Vector Machine (SVM)**: Finds the optimal hyperplane to predict productivity scores.
+    - **LSTM Model**: Analyzes sequences and patterns to capture temporal productivity trends.
     - **Explainable AI (SHAP)**: Explains the factors impacting your productivity score.
     """)
