@@ -119,15 +119,15 @@ def train_models():
     svm.fit(X_scaled_df, y)
 
     # ── 4. LSTM (sequence-based, separate training pipeline) ─────────────────
-    lstm_model, lstm_scaler, lstm_history = train_lstm_model(
-        n_sessions=2000,
+    lstm_model, lstm_scaler, lstm_history, lstm_prep_info = train_lstm_model(
+        n_sessions=5010,
         seq_len=10,
         epochs=30,
         batch_size=32,
         lr=1e-3,
     )
 
-    return rf, xgb, svm, lstm_model, scaler, X, lstm_scaler, lstm_history
+    return rf, xgb, svm, lstm_model, scaler, X, lstm_scaler, lstm_history, lstm_prep_info
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -150,7 +150,7 @@ def predict_productivity(models, features: dict):
     df_features : DataFrame
     explainer   : shap.TreeExplainer
     """
-    rf, xgb, svm, lstm_model, scaler, X_train, lstm_scaler, lstm_history = models
+    rf, xgb, svm, lstm_model, scaler, X_train, lstm_scaler, lstm_history, lstm_prep_info = models
 
     # Build single-row DataFrame aligned to training columns
     df_features = pd.DataFrame([features])
