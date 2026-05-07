@@ -119,10 +119,11 @@ def train_models():
     svm.fit(X_scaled_df, y)
 
     # ── 4. LSTM (sequence-based, separate training pipeline) ─────────────────
+    # Reduced epochs and sessions for significantly faster loading time
     lstm_model, lstm_scaler, lstm_history, lstm_prep_info = train_lstm_model(
-        n_sessions=5010,
+        n_sessions=1010,
         seq_len=10,
-        epochs=30,
+        epochs=5,
         batch_size=32,
         lr=1e-3,
     )
