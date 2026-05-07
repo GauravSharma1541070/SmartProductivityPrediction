@@ -26,6 +26,7 @@ def cached_process_excel(file_bytes):
 from chatbot     import get_response
 from burnout     import (compute_burnout_score, simulate_weekly_trend,
                          get_recovery_recommendations, RISK_LEVELS)
+from calendar_heatmap import render_calendar_tab
 
 # ── Page config ───────────────────────────────────────────────────────────────
 st.set_page_config(
@@ -185,11 +186,12 @@ if uploaded_file is not None:
             lstm_prep_info  = models[8]
 
             # ── TABS ──────────────────────────────────────────────────────────
-            tab1, tab2, tab3, tab4 = st.tabs([
+            tab1, tab2, tab3, tab4, tab5 = st.tabs([
                 "📊 Dashboard",
                 "🧠 LSTM Analysis",
                 "🔥 Burnout Detection",
                 "💡 Recommendations",
+                "📅 Calendar Heatmap",
             ])
 
             # ─────────────────────────────────────────────────────────────────
@@ -403,6 +405,12 @@ if uploaded_file is not None:
                 st.markdown("##### 🌱 Long-Term Lifestyle Changes")
                 for r in recovery_recs["lifestyle"]:
                     st.markdown(f"- {r}")
+
+            # ─────────────────────────────────────────────────────────────────
+            # TAB 5 — CALENDAR HEATMAP
+            # ─────────────────────────────────────────────────────────────────
+            with tab5:
+                render_calendar_tab()
 
             # ─────────────────────────────────────────────────────────────────
             # TAB 4 — RECOMMENDATIONS
